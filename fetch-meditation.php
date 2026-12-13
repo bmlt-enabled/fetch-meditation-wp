@@ -6,7 +6,7 @@
  * Install:           Drop this directory in the "wp-content/plugins/" directory and activate it. You need to specify "[fetch_meditation]", "[jft]", or "[spad]" in the code section of a page or a post.
  * Contributors:      pjaudiomv, bmltenabled
  * Author:            bmltenabled
- * Version:           1.5.5
+ * Version:           1.5.6
  * Requires PHP:      8.1
  * Requires at least: 6.2
  * License:           GPL v2 or later
@@ -43,6 +43,8 @@ class FETCHMEDITATION {
 	private const DEFAULT_TABS_LAYOUT = 'tabs';
 
 	private const PLUG_SLUG = 'fetch-meditation';
+
+	private const DONATE_URL = 'https://bmltproject.org/donate/';
 
 	/**
 	 * Singleton instance of the class.
@@ -805,6 +807,14 @@ class FETCHMEDITATION {
 		);
 		// Add a settings link in the plugins list
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ static::class, 'settings_link' ] );
+		add_filter( 'plugin_row_meta', [ static::class, 'plugin_row_meta' ], 10, 2 );
+	}
+
+	public static function plugin_row_meta( array $links, string $file ): array {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'fetch-meditation' ) . '</a>';
+		}
+		return $links;
 	}
 
 	public static function settings_link( array $links ): array {
@@ -845,6 +855,13 @@ class FETCHMEDITATION {
 		?>
 		<div class="wrap">
 			<h2>Fetch Meditation Settings</h2>
+			<div class="card">
+				<h2><?php esc_html_e( 'Support the BMLT Project', 'fetch-meditation' ); ?></h2>
+				<p><?php esc_html_e( 'Fetch Meditation is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'fetch-meditation' ); ?></p>
+				<p>
+					<a href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e( 'Donate', 'fetch-meditation' ); ?></a>
+				</p>
+			</div>
 
 			<form method="post" action="options.php">
 				<?php wp_nonce_field( 'fetch_meditation_action', 'fetch_meditation_nonce' ); ?>
@@ -1046,7 +1063,7 @@ class FETCHMEDITATION {
 					<li><strong>Timezone (English Only):</strong> Set timezone for English language only<br>
 					<code>[jft timezone="America/New_York"]</code><br>
 					Common timezones: America/New_York, America/Chicago, America/Denver, America/Los_Angeles, Europe/London, etc.</li>
-					
+
 					<li><strong>Excerpt Mode:</strong> Show date, title, page, quote, and source with a "Read more" link (hides paragraphs, thought, copyright)<br>
 					<code>excerpt="true"</code> - Enable excerpt mode (use on homepage)<br>
 					<code>excerpt="false"</code> - Show full meditation (use on the full meditation page)<br>
