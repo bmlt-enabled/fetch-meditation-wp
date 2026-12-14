@@ -37,13 +37,14 @@ jQuery(document).ready(function($) {
     
     function updateTimezoneVisibility() {
         const selectedBook = bookSelect.val();
-        let showTimezone = false;
-        
-        if (selectedBook === 'jft' && jftLanguageSelect.val() === 'english') {
-            showTimezone = true;
-        } else if (selectedBook === 'spad' && spadLanguageSelect.val() === 'english') {
-            showTimezone = true;
-        }
+        // Timezone applies to English, and to French JFT. With 'both', show it
+        // when either book's language uses it.
+        const jftUsesTimezone = ['english', 'french'].includes(jftLanguageSelect.val());
+        const spadUsesTimezone = spadLanguageSelect.val() === 'english';
+        const showTimezone =
+            (selectedBook === 'jft' && jftUsesTimezone) ||
+            (selectedBook === 'spad' && spadUsesTimezone) ||
+            (selectedBook === 'both' && (jftUsesTimezone || spadUsesTimezone));
         
         if (showTimezone) {
             timezoneContainer.show();

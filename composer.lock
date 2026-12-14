@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d751e9a03fd72a0599f8d4ab4dfbc0c3",
+    "content-hash": "c776596b82b20b369405cde58d164786",
     "packages": [
         {
             "name": "bmlt/fetch-meditation",
-            "version": "1.3.10",
+            "version": "1.3.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bmlt-enabled/fetch-meditation.git",
-                "reference": "13c9cfcfe3a0ea67fc40fea7f39b731b23449c84"
+                "reference": "4588d3e0f45005df4679458a2160b2f90f3b2062"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bmlt-enabled/fetch-meditation/zipball/13c9cfcfe3a0ea67fc40fea7f39b731b23449c84",
-                "reference": "13c9cfcfe3a0ea67fc40fea7f39b731b23449c84",
+                "url": "https://api.github.com/repos/bmlt-enabled/fetch-meditation/zipball/4588d3e0f45005df4679458a2160b2f90f3b2062",
+                "reference": "4588d3e0f45005df4679458a2160b2f90f3b2062",
                 "shasum": ""
             },
             "require": {
@@ -55,9 +55,15 @@
             ],
             "support": {
                 "issues": "https://github.com/bmlt-enabled/fetch-meditation/issues",
-                "source": "https://github.com/bmlt-enabled/fetch-meditation/tree/1.3.10"
+                "source": "https://github.com/bmlt-enabled/fetch-meditation/tree/1.3.11"
             },
-            "time": "2026-12-13T14:43:13+00:00"
+            "funding": [
+                {
+                    "url": "https://bmltproject.org/donate/",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-12-14T04:33:38+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",

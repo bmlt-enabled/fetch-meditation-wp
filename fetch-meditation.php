@@ -6,7 +6,7 @@
  * Install:           Drop this directory in the "wp-content/plugins/" directory and activate it. You need to specify "[fetch_meditation]", "[jft]", or "[spad]" in the code section of a page or a post.
  * Contributors:      pjaudiomv, bmltenabled
  * Author:            bmltenabled
- * Version:           1.5.6
+ * Version:           1.5.7
  * Requires PHP:      8.1
  * Requires at least: 6.2
  * License:           GPL v2 or later
@@ -115,6 +115,17 @@ class FETCHMEDITATION {
 			}
 			return sanitize_text_field( strtolower( get_option( 'fetch_meditation_' . $option ) ) );
 		}
+	}
+
+	/**
+	 * Whether the source for this book and language accepts a timezone.
+	 *
+	 * @param string $book     The book, 'jft' or 'spad'.
+	 * @param string $language The language key.
+	 * @return bool
+	 */
+	private static function supports_timezone( string $book, string $language ): bool {
+		return 'english' === $language || ( 'jft' === $book && 'french' === $language );
 	}
 
 	/**
@@ -297,8 +308,8 @@ class FETCHMEDITATION {
 
 		$selected_language = self::get_language_enum( $book, $language );
 
-		// Only apply timezone for English language
-		$use_timezone = 'english' === $language && ! empty( $timezone ) ? $timezone : null;
+		// Timezone only applies to sources that support it.
+		$use_timezone = self::supports_timezone( $book, $language ) && ! empty( $timezone ) ? $timezone : null;
 		if ( 'spad' === $book ) {
 			$settings = new SPADSettings( $selected_language, $use_timezone );
 		} else {
@@ -440,7 +451,7 @@ class FETCHMEDITATION {
 
 		// Fetch JFT meditation
 		$jft_selected_language = self::get_language_enum( 'jft', $jft_language );
-		$jft_use_timezone = 'english' === $jft_language && ! empty( $jft_timezone ) ? $jft_timezone : null;
+		$jft_use_timezone = self::supports_timezone( 'jft', $jft_language ) && ! empty( $jft_timezone ) ? $jft_timezone : null;
 		$jft_settings = new JFTSettings( $jft_selected_language, $jft_use_timezone );
 		$jft_content = '';
 		try {
@@ -459,7 +470,7 @@ class FETCHMEDITATION {
 
 		// Fetch SPAD meditation
 		$spad_selected_language = self::get_language_enum( 'spad', $spad_language );
-		$spad_use_timezone = 'english' === $spad_language && ! empty( $spad_timezone ) ? $spad_timezone : null;
+		$spad_use_timezone = self::supports_timezone( 'spad', $spad_language ) && ! empty( $spad_timezone ) ? $spad_timezone : null;
 		$spad_settings = new SPADSettings( $spad_selected_language, $spad_use_timezone );
 		$spad_content = '';
 		try {
@@ -975,7 +986,7 @@ class FETCHMEDITATION {
 						</td>
 					</tr>
 					<tr valign="top" id="timezone-container">
-						<th scope="row">Timezone (English Only)</th>
+						<th scope="row">Timezone (English and French JFT)</th>
 						<td>
 							<?php
 							$timezone_options = [
@@ -1002,7 +1013,7 @@ class FETCHMEDITATION {
 								$allowed_html
 							);
 							?>
-							<p class="description">Only applies when English language is selected. Leave blank to use server default.</p>
+							<p class="description">Only applies to English, and to French JFT. Leave blank to use the default (English: server default, French: Europe/Paris).</p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -1060,7 +1071,7 @@ class FETCHMEDITATION {
 						<strong>SPAD:</strong> <?php echo esc_html( implode( ', ', array_keys( static::get_available_languages( 'spad' ) ) ) ); ?><br>
 						<code>[jft language="spanish"]</code> or <code>[spad language="german"]</code></li>
 
-					<li><strong>Timezone (English Only):</strong> Set timezone for English language only<br>
+					<li><strong>Timezone (English and French JFT):</strong> Set timezone for English, and for French JFT<br>
 					<code>[jft timezone="America/New_York"]</code><br>
 					Common timezones: America/New_York, America/Chicago, America/Denver, America/Los_Angeles, Europe/London, etc.</li>
 
